@@ -1,58 +1,69 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>Attendance Calculator</title>
+<title>Attendance Dashboard</title>
 
 <style>
 
 body{
-font-family: Arial, sans-serif;
-background:#f2f2f2;
-display:flex;
-justify-content:center;
-align-items:center;
-height:100vh;
+font-family:Arial;
+background:#071b2e;
+color:white;
 margin:0;
 }
 
-.box{
-background:white;
-padding:30px;
-width:350px;
-border-radius:10px;
-box-shadow:0 0 15px rgba(0,0,0,0.2);
+.header{
+padding:20px;
+font-size:22px;
+}
+
+.container{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:15px;
+padding:15px;
+}
+
+.card{
+background:#0f2a44;
+padding:25px;
+border-radius:15px;
 text-align:center;
+box-shadow:0 0 10px rgba(0,0,0,0.4);
 }
 
-h2{
-margin-bottom:20px;
-}
-
-input{
-width:80%;
-padding:10px;
-margin:10px 0;
-border:1px solid #ccc;
-border-radius:5px;
-}
-
-button{
-background:#28a745;
-color:white;
-border:none;
-padding:10px 20px;
-border-radius:5px;
-cursor:pointer;
-}
-
-button:hover{
-background:#218838;
-}
-
-.result{
-margin-top:20px;
-font-size:18px;
+.number{
+font-size:35px;
 font-weight:bold;
+margin-bottom:5px;
+}
+
+.green{color:#00ff88;}
+.red{color:#ff3b6b;}
+.yellow{color:#ffc400;}
+.blue{color:#00e5ff;}
+
+.chart{
+width:200px;
+height:200px;
+border-radius:50%;
+margin:40px auto;
+background:conic-gradient(#00ff88 76%, #ff3b6b 0%);
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:30px;
+font-weight:bold;
+}
+
+.inner{
+width:140px;
+height:140px;
+background:#071b2e;
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
 }
 
 </style>
@@ -61,59 +72,42 @@ font-weight:bold;
 
 <body>
 
-<div class="box">
+<div class="header">
+Welcome back
+</div>
 
-<h2>Attendance Calculator</h2>
+<div class="container">
 
-<p>Total Classes Conducted</p>
-<input type="number" id="total">
+<div class="card">
+<div class="number blue">76.49%</div>
+OVERALL %
+</div>
 
-<p>Classes Attended</p>
-<input type="number" id="attended">
+<div class="card">
+<div class="number green">192</div>
+CLASSES PRESENT
+</div>
 
-<br>
+<div class="card">
+<div class="number red">59</div>
+CLASSES ABSENT
+</div>
 
-<button onclick="calculate()">Calculate</button>
+<div class="card">
+<div class="number yellow">251</div>
+TOTAL CLASSES
+</div>
 
-<div class="result" id="result"></div>
+<div class="card">
+<div class="number green">5</div>
+CAN STILL MISS
+</div>
 
 </div>
 
-<script>
-
-function calculate(){
-
-let total = parseInt(document.getElementById("total").value);
-let attended = parseInt(document.getElementById("attended").value);
-
-if(!total || !attended){
-document.getElementById("result").innerHTML="Please enter values";
-return;
-}
-
-let percent = (attended/total)*100;
-
-let message = "Attendance: "+percent.toFixed(2)+"%";
-
-if(percent>=75){
-
-let bunk = Math.floor((attended - 0.75*total)/0.75);
-
-message += "<br>You can bunk "+bunk+" classes";
-
-}else{
-
-let need = Math.ceil((0.75*total - attended)/0.25);
-
-message += "<br>You need to attend "+need+" more classes";
-
-}
-
-document.getElementById("result").innerHTML = message;
-
-}
-
-</script>
+<div class="chart">
+<div class="inner">76%</div>
+</div>
 
 </body>
 </html>
