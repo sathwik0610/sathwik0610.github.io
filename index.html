@@ -2,23 +2,23 @@
 <html>
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Attendance Tracker</title>
+<title>Attendance Dashboard</title>
 
 <style>
-
 body{
 margin:0;
 font-family:Arial;
-background:#071b2e;
+background:linear-gradient(180deg,#061b2b,#0c2e47);
 color:white;
 }
 
 .header{
 padding:20px;
 font-size:22px;
+text-align:center;
 }
 
-.container{
+.grid{
 display:grid;
 grid-template-columns:1fr 1fr;
 gap:15px;
@@ -26,25 +26,25 @@ padding:15px;
 }
 
 .card{
-background:#0f2a44;
+background:#102c44;
 padding:20px;
 border-radius:15px;
 text-align:center;
 }
 
 .number{
-font-size:30px;
+font-size:32px;
 font-weight:bold;
 }
 
-.green{color:#00ff88;}
+.green{color:#00ff9c;}
 .red{color:#ff3b6b;}
+blue{color:#00e5ff;}
 .yellow{color:#ffc400;}
-.blue{color:#00e5ff;}
 
-.buttonbox{
+.control{
 text-align:center;
-margin-top:30px;
+padding:20px;
 }
 
 button{
@@ -56,41 +56,33 @@ font-size:16px;
 cursor:pointer;
 }
 
-.present{
-background:#00ff88;
-color:black;
-}
-
-.absent{
-background:#ff3b6b;
-color:white;
-}
+.present{background:#00ff9c;}
+.absent{background:#ff3b6b;color:white;}
 
 </style>
-
 </head>
 
 <body>
 
 <div class="header">
-Attendance Dashboard
+Attendance Tracker
 </div>
 
-<div class="container">
+<div class="grid">
 
 <div class="card">
-<div class="number blue" id="percentage">0%</div>
+<div class="number green" id="percentage">0%</div>
 Attendance %
 </div>
 
 <div class="card">
-<div class="number green" id="present">0</div>
+<div class="number" id="present">0</div>
 Classes Attended
 </div>
 
 <div class="card">
 <div class="number yellow" id="total">0</div>
-Conducted Classes
+Classes Conducted
 </div>
 
 <div class="card">
@@ -98,15 +90,25 @@ Conducted Classes
 Classes Absent
 </div>
 
+<div class="card">
+<div class="number green" id="bunk">0</div>
+Can Bunk
 </div>
 
-<div class="buttonbox">
+<div class="card">
+<div class="number yellow" id="need">0</div>
+Need To Attend
+</div>
 
-<h3>Mark Today Attendance</h3>
+</div>
 
-<button class="present" onclick="markPresent()">Present</button>
+<div class="control">
 
-<button class="absent" onclick="markAbsent()">Absent</button>
+<h3>Mark Today</h3>
+
+<button class="present" onclick="presentClass()">Present</button>
+
+<button class="absent" onclick="absentClass()">Absent</button>
 
 </div>
 
@@ -120,26 +122,32 @@ function update(){
 let absent = total - present
 let percentage = ((present/total)*100).toFixed(2)
 
+let bunk = Math.floor((present/0.75) - total)
+if(bunk < 0) bunk = 0
+
+let need = 0
+if(percentage < 75){
+need = Math.ceil((0.75*total - present)/(1-0.75))
+}
+
 document.getElementById("present").innerText = present
 document.getElementById("total").innerText = total
 document.getElementById("absent").innerText = absent
-document.getElementById("percentage").innerText = percentage + "%"
+document.getElementById("percentage").innerText = percentage+"%"
+document.getElementById("bunk").innerText = bunk
+document.getElementById("need").innerText = need
 
 }
 
-function markPresent(){
-
+function presentClass(){
 present++
 total++
 update()
-
 }
 
-function markAbsent(){
-
+function absentClass(){
 total++
 update()
-
 }
 
 update()
