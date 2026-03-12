@@ -1,15 +1,16 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>Attendance Dashboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Attendance Tracker</title>
 
 <style>
 
 body{
+margin:0;
 font-family:Arial;
 background:#071b2e;
 color:white;
-margin:0;
 }
 
 .header{
@@ -26,16 +27,14 @@ padding:15px;
 
 .card{
 background:#0f2a44;
-padding:25px;
+padding:20px;
 border-radius:15px;
 text-align:center;
-box-shadow:0 0 10px rgba(0,0,0,0.4);
 }
 
 .number{
-font-size:35px;
+font-size:30px;
 font-weight:bold;
-margin-bottom:5px;
 }
 
 .green{color:#00ff88;}
@@ -43,27 +42,28 @@ margin-bottom:5px;
 .yellow{color:#ffc400;}
 .blue{color:#00e5ff;}
 
-.chart{
-width:200px;
-height:200px;
-border-radius:50%;
-margin:40px auto;
-background:conic-gradient(#00ff88 76%, #ff3b6b 0%);
-display:flex;
-align-items:center;
-justify-content:center;
-font-size:30px;
-font-weight:bold;
+.buttonbox{
+text-align:center;
+margin-top:30px;
 }
 
-.inner{
-width:140px;
-height:140px;
-background:#071b2e;
-border-radius:50%;
-display:flex;
-align-items:center;
-justify-content:center;
+button{
+padding:12px 20px;
+margin:10px;
+border:none;
+border-radius:10px;
+font-size:16px;
+cursor:pointer;
+}
+
+.present{
+background:#00ff88;
+color:black;
+}
+
+.absent{
+background:#ff3b6b;
+color:white;
 }
 
 </style>
@@ -73,41 +73,78 @@ justify-content:center;
 <body>
 
 <div class="header">
-Welcome back
+Attendance Dashboard
 </div>
 
 <div class="container">
 
 <div class="card">
-<div class="number blue">76.49%</div>
-OVERALL %
+<div class="number blue" id="percentage">0%</div>
+Attendance %
 </div>
 
 <div class="card">
-<div class="number green">192</div>
-CLASSES PRESENT
+<div class="number green" id="present">0</div>
+Classes Attended
 </div>
 
 <div class="card">
-<div class="number red">59</div>
-CLASSES ABSENT
+<div class="number yellow" id="total">0</div>
+Conducted Classes
 </div>
 
 <div class="card">
-<div class="number yellow">251</div>
-TOTAL CLASSES
-</div>
-
-<div class="card">
-<div class="number green">5</div>
-CAN STILL MISS
+<div class="number red" id="absent">0</div>
+Classes Absent
 </div>
 
 </div>
 
-<div class="chart">
-<div class="inner">76%</div>
+<div class="buttonbox">
+
+<h3>Mark Today Attendance</h3>
+
+<button class="present" onclick="markPresent()">Present</button>
+
+<button class="absent" onclick="markAbsent()">Absent</button>
+
 </div>
+
+<script>
+
+let present = 182
+let total = 257
+
+function update(){
+
+let absent = total - present
+let percentage = ((present/total)*100).toFixed(2)
+
+document.getElementById("present").innerText = present
+document.getElementById("total").innerText = total
+document.getElementById("absent").innerText = absent
+document.getElementById("percentage").innerText = percentage + "%"
+
+}
+
+function markPresent(){
+
+present++
+total++
+update()
+
+}
+
+function markAbsent(){
+
+total++
+update()
+
+}
+
+update()
+
+</script>
 
 </body>
 </html>
