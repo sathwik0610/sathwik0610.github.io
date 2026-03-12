@@ -1,158 +1,188 @@
+```html
 <!DOCTYPE html>
 <html>
 <head>
+<title>Sathwik Attendance</title>
+
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Attendance Dashboard</title>
 
 <style>
+
 body{
+font-family: Arial;
 margin:0;
-font-family:Arial;
-background:linear-gradient(180deg,#061b2b,#0c2e47);
+background:#0b1a2a;
 color:white;
 }
 
-.header{
+header{
 padding:20px;
 font-size:22px;
+background:#08121f;
+text-align:center;
+}
+
+.container{
+padding:20px;
+}
+
+.card{
+background:#13263d;
+padding:20px;
+margin:15px 0;
+border-radius:10px;
 text-align:center;
 }
 
 .grid{
 display:grid;
-grid-template-columns:1fr 1fr;
+grid-template-columns:repeat(2,1fr);
 gap:15px;
-padding:15px;
 }
 
-.card{
-background:#102c44;
-padding:20px;
-border-radius:15px;
-text-align:center;
-}
-
-.number{
+.big{
 font-size:32px;
-font-weight:bold;
-}
-
-.green{color:#00ff9c;}
-.red{color:#ff3b6b;}
-blue{color:#00e5ff;}
-.yellow{color:#ffc400;}
-
-.control{
-text-align:center;
-padding:20px;
+color:#00ffcc;
 }
 
 button{
-padding:12px 20px;
-margin:10px;
+padding:10px 15px;
+margin:5px;
 border:none;
-border-radius:10px;
-font-size:16px;
-cursor:pointer;
+border-radius:6px;
+background:#00ffcc;
+color:black;
+font-weight:bold;
 }
 
-.present{background:#00ff9c;}
-.absent{background:#ff3b6b;color:white;}
+.subject{
+background:#19314f;
+padding:15px;
+margin:10px 0;
+border-radius:10px;
+}
+
+.bottomnav{
+position:fixed;
+bottom:0;
+width:100%;
+background:#08121f;
+display:flex;
+justify-content:space-around;
+padding:10px 0;
+}
 
 </style>
+
 </head>
 
 <body>
 
-<div class="header">
-Attendance Tracker
-</div>
+<header>
+Welcome back, Sathwik<br>
+AIML 2B Attendance Dashboard
+</header>
+
+<div class="container">
 
 <div class="grid">
 
 <div class="card">
-<div class="number green" id="percentage">0%</div>
-Attendance %
+<div class="big" id="percent">0%</div>
+Overall Attendance
 </div>
 
 <div class="card">
-<div class="number" id="present">0</div>
-Classes Attended
+<div class="big" id="present">0</div>
+Classes Present
 </div>
 
 <div class="card">
-<div class="number yellow" id="total">0</div>
-Classes Conducted
-</div>
-
-<div class="card">
-<div class="number red" id="absent">0</div>
+<div class="big" id="absent">0</div>
 Classes Absent
 </div>
 
 <div class="card">
-<div class="number green" id="bunk">0</div>
-Can Bunk
-</div>
-
-<div class="card">
-<div class="number yellow" id="need">0</div>
-Need To Attend
+<div class="big" id="total">0</div>
+Total Classes
 </div>
 
 </div>
 
-<div class="control">
+<h2>Mark Attendance</h2>
 
-<h3>Mark Today</h3>
+<div id="subjects"></div>
 
-<button class="present" onclick="presentClass()">Present</button>
+</div>
 
-<button class="absent" onclick="absentClass()">Absent</button>
-
+<div class="bottomnav">
+Home | Mark | Timetable | Analytics
 </div>
 
 <script>
 
-let present = 182
-let total = 257
+/* -------------------- EDIT HERE -------------------- */
+
+const subjects = [
+"Operating Systems",
+"Web Technologies",
+"DAA",
+"Computer Architecture",
+"Machine Learning"
+];
+
+/* --------------------------------------------------- */
+
+let present=0;
+let absent=0;
+
+const container=document.getElementById("subjects");
+
+subjects.forEach(sub=>{
+
+let div=document.createElement("div");
+div.className="subject";
+
+div.innerHTML=`
+<b>${sub}</b><br>
+<button onclick="markPresent()">Present</button>
+<button onclick="markAbsent()">Absent</button>
+`;
+
+container.appendChild(div);
+
+});
+
+function markPresent(){
+
+present++;
+update();
+
+}
+
+function markAbsent(){
+
+absent++;
+update();
+
+}
 
 function update(){
 
-let absent = total - present
-let percentage = ((present/total)*100).toFixed(2)
+let total=present+absent;
 
-let bunk = Math.floor((present/0.75) - total)
-if(bunk < 0) bunk = 0
+document.getElementById("present").innerText=present;
+document.getElementById("absent").innerText=absent;
+document.getElementById("total").innerText=total;
 
-let need = 0
-if(percentage < 75){
-need = Math.ceil((0.75*total - present)/(1-0.75))
-}
+let percent= total==0 ? 0 : (present/total)*100;
 
-document.getElementById("present").innerText = present
-document.getElementById("total").innerText = total
-document.getElementById("absent").innerText = absent
-document.getElementById("percentage").innerText = percentage+"%"
-document.getElementById("bunk").innerText = bunk
-document.getElementById("need").innerText = need
+document.getElementById("percent").innerText=percent.toFixed(2)+"%";
 
 }
-
-function presentClass(){
-present++
-total++
-update()
-}
-
-function absentClass(){
-total++
-update()
-}
-
-update()
 
 </script>
 
 </body>
 </html>
+```
